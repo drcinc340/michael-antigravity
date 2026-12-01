@@ -514,6 +514,7 @@
       <div class="sb-actions">
         <button class="new-chat-btn" id="newChatBtn">＋ New Chat</button>
         <button class="mini-btn primary" id="sidebarZoomBtn" style="width:100%;margin-top:8px;padding:9px 12px;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:6px;">💬 Send / View Zoom Texts</button>
+        <button class="mini-btn" id="sidebarCrmFixBtn" style="width:100%;margin-top:6px;padding:9px 12px;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(245,158,11,0.16);border-color:rgba(245,158,11,0.48);color:#fde68a;font-weight:800;">🛠️ Submit CRM Fix (Approval)</button>
         <a href="https://drcinc340.github.io/michael-antigravity/apps/edge-pro.html" target="_blank" rel="noopener" class="mini-btn" style="width:100%;margin-top:6px;padding:9px 12px;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;background:rgba(16,185,129,0.14);border-color:rgba(52,211,153,0.45);color:#6ee7b7;font-weight:800;">🏈 Live Sportsbook Edge Pro ↗</a>
         <div class="sb-tabs">
           <button class="sb-tab active" data-tab="chats">Chats</button>
@@ -603,6 +604,111 @@
       </div>
       <div id="zoomInboxList" style="max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:#cbd5e1;">
         <div style="color:#94a3b8;padding:10px;text-align:center;">Click Refresh to load your recent Zoom SMS conversations.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRC CRM Fix Request Modal (Held for Adriano Approval) -->
+  <div id="crmFixModal" style="display:none;position:fixed;inset:0;z-index:9600;background:rgba(3,7,18,0.84);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));">
+    <div style="width:100%;max-width:560px;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#111827;border:1px solid rgba(245,158,11,0.45);border-radius:18px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.65);color:#f8fafc;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0;font-size:16.5px;font-weight:800;">🛠️ Request DRC CRM Fix</h3>
+          <div style="font-size:11.5px;color:#fde68a;margin-top:2px;">Sent straight to Adriano Vagnini for approval before hitting CRM</div>
+        </div>
+        <button type="button" class="mini-btn" id="closeCrmFixModalBtn" style="margin:0;min-height:38px;">✕ Close</button>
+      </div>
+
+      <div style="background:rgba(15,23,42,0.85);border:1px solid rgba(148,163,184,0.18);border-radius:12px;padding:12px;margin-bottom:14px;">
+        <div class="zoom-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px;">
+          <div>
+            <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:700;">Customer Name, Phone, or Job # *</label>
+            <input id="crmFixCustomer" class="nda-input" type="text" placeholder="e.g. Andrea Harris or 19055" style="width:100%;padding:9px 10px;font-size:16px;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:700;">What Kind of CRM Fix?</label>
+            <select id="crmFixType" class="nda-input" style="width:100%;padding:9px 10px;font-size:16px;">
+              <option value="general_fix">🛠️ General CRM Fix / Correction</option>
+              <option value="update_customer">👤 Update Phone / Email / Address</option>
+              <option value="update_stage">📊 Move Job Stage</option>
+              <option value="add_note">📝 Add Job Note</option>
+              <option value="reschedule_appointment">📅 Reschedule / Set Appointment</option>
+              <option value="update_job">🔨 Update Job Scope / Title</option>
+            </select>
+          </div>
+        </div>
+
+        <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:700;">Describe the Exact Fix Needed *</label>
+        <textarea id="crmFixDesc" class="nda-input" rows="3" placeholder="Type what needs to be fixed in the CRM (e.g. Update phone to 313-555-0199 and move stage to Production)..." style="width:100%;padding:9px 10px;font-size:16px;resize:vertical;margin-bottom:9px;"></textarea>
+
+        <div id="crmFixExtraCustomer" class="zoom-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px;">
+          <div>
+            <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:700;">New Phone (Optional)</label>
+            <input id="crmFixNewPhone" class="nda-input" type="tel" placeholder="(313) 555-0199" style="width:100%;padding:8px 10px;font-size:16px;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:700;">New Email (Optional)</label>
+            <input id="crmFixNewEmail" class="nda-input" type="email" placeholder="customer@email.com" style="width:100%;padding:8px 10px;font-size:16px;" />
+          </div>
+          <div style="grid-column:1 / -1;">
+            <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:700;">New Street Address / City / ZIP (Optional)</label>
+            <input id="crmFixNewAddress" class="nda-input" type="text" placeholder="1234 Maple Rd, Troy, MI 48083" style="width:100%;padding:8px 10px;font-size:16px;" />
+          </div>
+        </div>
+
+        <div id="crmFixExtraStage" style="display:none;margin-bottom:9px;">
+          <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:700;">Target DRC Stage</label>
+          <select id="crmFixTargetStage" class="nda-input" style="width:100%;padding:8px 10px;font-size:16px;">
+            <option value="">— Select Target Stage —</option>
+            <option value="Locked & Loaded Assign to S.M">Locked &amp; Loaded Assign to S.M</option>
+            <option value="RESCHEDULED APPOINTMENTS">RESCHEDULED APPOINTMENTS</option>
+            <option value="Follow up with customer">Follow up with customer</option>
+            <option value="PITCHED & MISSED">PITCHED &amp; MISSED</option>
+            <option value="NOT HOME">NOT HOME</option>
+            <option value="Sold/Get approve for Financing">Sold/Get approve for Financing</option>
+            <option value="Need loan docs signed">Need loan docs signed</option>
+            <option value="Production">Production</option>
+            <option value="ON HOLD">ON HOLD</option>
+            <option value="collections">collections</option>
+            <option value="cash out pay salesmen">cash out pay salesmen</option>
+            <option value="Paid done">Paid done</option>
+            <option value="Service Jobs">Service Jobs</option>
+            <option value="CANCELLED JOB">CANCELLED JOB</option>
+          </select>
+        </div>
+
+        <div id="crmFixExtraAppt" class="zoom-form-grid" style="display:none;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px;">
+          <div>
+            <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:700;">Appointment Date</label>
+            <input id="crmFixApptDate" class="nda-input" type="date" style="width:100%;padding:8px 10px;font-size:16px;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:700;">Appointment Time</label>
+            <input id="crmFixApptTime" class="nda-input" type="text" placeholder="e.g. 1:00 PM or 3:00 PM" style="width:100%;padding:8px 10px;font-size:16px;" />
+          </div>
+        </div>
+
+        <div id="crmFixExtraJob" class="zoom-form-grid" style="display:none;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px;">
+          <div>
+            <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:700;">New Job Title (Optional)</label>
+            <input id="crmFixNewTitle" class="nda-input" type="text" placeholder="Last / City / ROOFING" style="width:100%;padding:8px 10px;font-size:16px;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:700;">New Trade Scope (Optional)</label>
+            <input id="crmFixNewTrades" class="nda-input" type="text" placeholder="Roofing, Kitchen, Basement" style="width:100%;padding:8px 10px;font-size:16px;" />
+          </div>
+        </div>
+
+        <button type="button" class="send-btn" id="submitCrmFixBtn" style="width:100%;height:44px;font-size:14px;">📤 Send to Adriano for Approval</button>
+        <div id="crmFixStatus" style="margin-top:8px;font-size:12.5px;font-weight:600;"></div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <div style="font-size:12px;font-weight:800;color:#fde68a;text-transform:uppercase;letter-spacing:0.04em;">📋 My Recent CRM Fix Requests</div>
+        <button type="button" class="mini-btn" id="refreshCrmFixBtn" style="margin:0;">🔄 Refresh</button>
+      </div>
+      <div id="crmFixHistoryList" style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:#cbd5e1;">
+        <div style="color:#94a3b8;padding:10px;text-align:center;">Loading your CRM fix requests...</div>
       </div>
     </div>
   </div>
@@ -1403,6 +1509,117 @@
     });
     document.getElementById('refreshZoomInboxBtn').addEventListener('click', loadZoomInbox);
     document.getElementById('sendZoomNowBtn').addEventListener('click', sendZoomFromModal);
+
+    function updateCrmFixDynamicFields() {
+      const t = document.getElementById('crmFixType').value;
+      document.getElementById('crmFixExtraCustomer').style.display = (t === 'update_customer' || t === 'general_fix') ? 'grid' : 'none';
+      document.getElementById('crmFixExtraStage').style.display = (t === 'update_stage' || t === 'general_fix') ? 'block' : 'none';
+      document.getElementById('crmFixExtraAppt').style.display = (t === 'reschedule_appointment') ? 'grid' : 'none';
+      document.getElementById('crmFixExtraJob').style.display = (t === 'update_job') ? 'grid' : 'none';
+    }
+
+    async function loadMyCrmFixes() {
+      const box = document.getElementById('crmFixHistoryList');
+      box.innerHTML = '<div style="color:#94a3b8;padding:10px;text-align:center;">Loading CRM fix requests...</div>';
+      try {
+        const res = await apiFetch('/api/rep/crm-fixes');
+        const list = res.requests || [];
+        if (!list.length) {
+          box.innerHTML = '<div style="color:#94a3b8;padding:10px;text-align:center;">No CRM fix requests submitted yet.</div>';
+          return;
+        }
+        box.innerHTML = list.slice(0, 12).map(r => {
+          const badge = r.status === 'approved'
+            ? '<span style="color:#6ee7b7;font-weight:800;">✅ APPROVED &amp; LIVE</span>'
+            : (r.status === 'denied'
+              ? '<span style="color:#fca5a5;font-weight:800;">❌ DECLINED</span>'
+              : '<span style="color:#fcd34d;font-weight:800;">⏳ PENDING ADRIANO</span>');
+          const dec = r.decisionNote ? `<div style="margin-top:4px;font-size:11.5px;color:#94a3b8;">Note: ${esc(r.decisionNote)}</div>` : '';
+          return `<div style="background:rgba(15,23,42,0.85);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:9px 11px;">
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;margin-bottom:4px;">
+              <strong>${esc(r.id)} • ${esc(r.customerQuery)}</strong>
+              ${badge}
+            </div>
+            <div style="color:#e2e8f0;white-space:pre-wrap;line-height:1.4;">${esc(r.description)}</div>
+            ${dec}
+          </div>`;
+        }).join('');
+      } catch (e) {
+        box.innerHTML = `<div style="color:#fca5a5;padding:10px;">Failed to load: ${esc(e.message)}</div>`;
+      }
+    }
+
+    function openCrmFixModal() {
+      closeMobileDrawer();
+      document.getElementById('crmFixModal').style.display = 'flex';
+      document.getElementById('crmFixStatus').textContent = '';
+      updateCrmFixDynamicFields();
+      loadMyCrmFixes();
+    }
+
+    async function submitCrmFixFromModal() {
+      const cust = document.getElementById('crmFixCustomer').value.trim();
+      const fixType = document.getElementById('crmFixType').value;
+      const desc = document.getElementById('crmFixDesc').value.trim();
+      const st = document.getElementById('crmFixStatus');
+      const btn = document.getElementById('submitCrmFixBtn');
+      if (!cust || !desc) {
+        st.style.color = '#fca5a5';
+        st.textContent = 'Enter Customer/Job # and describe what needs to be fixed.';
+        return;
+      }
+      const rawAddr = document.getElementById('crmFixNewAddress').value.trim();
+      const addrParts = rawAddr ? rawAddr.split(',').map(x => x.trim()) : [];
+      btn.disabled = true;
+      btn.textContent = 'Sending to Adriano...';
+      st.style.color = '#94a3b8';
+      st.textContent = 'Checking CRM record & sending approval alert to Adriano...';
+      try {
+        const res = await apiFetch('/api/rep/crm-fixes', {
+          method: 'POST',
+          body: JSON.stringify({
+            customerQuery: cust,
+            fixType,
+            description: desc,
+            conversationId: state.activeConvId || '',
+            source: 'ui_modal',
+            fields: {
+              newPhone: document.getElementById('crmFixNewPhone').value.trim(),
+              newEmail: document.getElementById('crmFixNewEmail').value.trim(),
+              newAddress: addrParts[0] || '',
+              newCity: addrParts[1] || '',
+              newZip: (addrParts[2] || '').replace(/[^0-9]/g, '').slice(0, 5),
+              targetStage: document.getElementById('crmFixTargetStage').value.trim(),
+              apptDate: document.getElementById('crmFixApptDate').value.trim(),
+              apptTime: document.getElementById('crmFixApptTime').value.trim(),
+              newTitle: document.getElementById('crmFixNewTitle').value.trim(),
+              newTrades: document.getElementById('crmFixNewTrades').value.trim(),
+            }
+          })
+        });
+        st.style.color = '#6ee7b7';
+        st.textContent = `⏳ Submitted ${res.id} to Adriano for approval! Nothing changes in the CRM until he approves.`;
+        document.getElementById('crmFixDesc').value = '';
+        document.getElementById('crmFixNewPhone').value = '';
+        document.getElementById('crmFixNewEmail').value = '';
+        document.getElementById('crmFixNewAddress').value = '';
+        await loadMyCrmFixes();
+      } catch (e) {
+        st.style.color = '#fca5a5';
+        st.textContent = `❌ ${e.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📤 Send to Adriano for Approval';
+      }
+    }
+
+    document.getElementById('sidebarCrmFixBtn').addEventListener('click', openCrmFixModal);
+    document.getElementById('closeCrmFixModalBtn').addEventListener('click', () => {
+      document.getElementById('crmFixModal').style.display = 'none';
+    });
+    document.getElementById('crmFixType').addEventListener('change', updateCrmFixDynamicFields);
+    document.getElementById('refreshCrmFixBtn').addEventListener('click', loadMyCrmFixes);
+    document.getElementById('submitCrmFixBtn').addEventListener('click', submitCrmFixFromModal);
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
